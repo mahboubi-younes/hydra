@@ -122,5 +122,5 @@ async def send(dataset_id: str, resource_id: str, document: UdataPayload) -> Non
                 )
             elif resp.status == 502:
                 raise IOException("Udata is unreachable", resource_id=resource_id, url=uri)
-            elif resp.status != 404:
+            else:
                 resp.raise_for_status()
