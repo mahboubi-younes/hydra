@@ -120,7 +120,7 @@ async def send(dataset_id: str, resource_id: str, document: UdataPayload) -> Non
                 raise IOException(
                     "Resource has been deleted on udata", resource_id=resource_id, url=uri
                 )
-            if resp.status == 502:
+            elif resp.status == 502:
                 raise IOException("Udata is unreachable", resource_id=resource_id, url=uri)
-            else:
+            elif resp.status != 404:
                 resp.raise_for_status()
